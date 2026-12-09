@@ -153,10 +153,6 @@ body {
     font-weight: 700;
 }
 
-.block4 tr:last-child td {
-    border-bottom: 0;
-}
-
 @media (min-width: 700px) {
     .simulation-layout {
         grid-template-columns: minmax(230px, .8fr) minmax(0, 1.2fr);
