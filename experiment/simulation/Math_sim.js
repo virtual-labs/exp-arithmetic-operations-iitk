@@ -93,13 +93,12 @@ btn_2.onclick = function() {
             document.getElementById("3").style.color = "red";
             document.getElementById("2").style.color = "black";
             document.getElementById("r3").style.display = "table-cell";
-            document.getElementById("r3_3").innerHTML = parseFloat(c);
+            document.getElementById("r3_3").textContent = Number(c).toFixed(2);
             i++;
         } else if (v[i] == 4) {
             document.getElementById("4").style.color = "red";
             document.getElementById("3").style.color = "black";
-            document.getElementById("r5_1").style.display = "table-cell";
-            document.getElementById("r5_5").innerHTML = parseFloat(c);
+            document.getElementById("r5_5").textContent = "The Addition is : " + Number(c).toFixed(2);
             i++;
         } else if (v[i] == 5) {
             alert('Program Completed');
@@ -122,13 +121,12 @@ btn_2.onclick = function() {
             document.getElementById("s3").style.color = "red";
             document.getElementById("s2").style.color = "black";
             document.getElementById("r3").style.display = "table-cell";
-            document.getElementById("r3_3").innerHTML = parseFloat(c);
+            document.getElementById("r3_3").textContent = Number(c).toFixed(2);
             i++;
         } else if(v[i] == 4) {
             document.getElementById("s4").style.color = "red";
             document.getElementById("s3").style.color = "black";
-            document.getElementById("r5_2").style.display = "table-cell";
-            document.getElementById("r5_5").innerHTML = parseFloat(c);
+            document.getElementById("r5_5").textContent = "The Subtraction is : " + Number(c).toFixed(2);
             i++;
         } else if(v[i] == 5) {
             alert('Program Completed');
@@ -151,13 +149,12 @@ btn_2.onclick = function() {
             document.getElementById("m3").style.color = "red";
             document.getElementById("m2").style.color = "black";
             document.getElementById("r3").style.display = "table-cell";
-            document.getElementById("r3_3").innerHTML = parseFloat(c);
+            document.getElementById("r3_3").textContent = Number(c).toFixed(2);
             i++;
         } else if(v[i] == 4) {
             document.getElementById("m4").style.color = "red";
             document.getElementById("m3").style.color = "black";
-            document.getElementById("r5_3").style.display = "table-cell";
-            document.getElementById("r5_5").innerHTML = parseFloat(c);
+            document.getElementById("r5_5").textContent = "The Multiplication is : " + Number(c).toFixed(2);
             i++;
         } else if(v[i] == 5) {
             alert('Program Completed');
@@ -184,13 +181,12 @@ btn_2.onclick = function() {
             document.getElementById("d3").style.color = "red";
             document.getElementById("d2").style.color = "black";
             document.getElementById("r3").style.display = "table-cell";
-            document.getElementById("r3_3").innerHTML = parseFloat(c);
+            document.getElementById("r3_3").textContent = Number(c).toFixed(2);
             i++;
         } else if(v[i] == 4) {
             document.getElementById("d4").style.color = "red";
             document.getElementById("d3").style.color = "black";
-            document.getElementById("r5_4").style.display = "table-cell";
-            document.getElementById("r5_5").innerHTML = parseFloat(c);
+            document.getElementById("r5_5").textContent = "The Division is : " + Number(c).toFixed(2);
             i++;
         } else if(v[i] == 5) {
             alert('Program Completed');
