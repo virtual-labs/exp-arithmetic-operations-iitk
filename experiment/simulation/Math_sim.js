@@ -81,24 +81,24 @@ btn_2.onclick = function() {
         if (v[i] == 1) {
             document.getElementById("1").style.color = "red";
             document.getElementById('r1_1').innerHTML = input_1.value;
-            document.getElementById("r1").style.display = "block";
+            document.getElementById("r1").style.display = "table-cell";
             i++;
         } else if (v[i] == 2) {
             document.getElementById("2").style.color = "red";
             document.getElementById("1").style.color = "black";
             document.getElementById("r2_2").innerHTML = input_2.value;
-            document.getElementById("r2").style.display = "block";
+            document.getElementById("r2").style.display = "table-cell";
             i++;
         } else if (v[i] == 3) {
             document.getElementById("3").style.color = "red";
             document.getElementById("2").style.color = "black";
-            document.getElementById("r3").style.display = "block";
+            document.getElementById("r3").style.display = "table-cell";
             document.getElementById("r3_3").innerHTML = parseFloat(c);
             i++;
         } else if (v[i] == 4) {
             document.getElementById("4").style.color = "red";
             document.getElementById("3").style.color = "black";
-            document.getElementById("r5_1").style.display = "block";
+            document.getElementById("r5_1").style.display = "table-cell";
             document.getElementById("r5_5").innerHTML = parseFloat(c);
             i++;
         } else if (v[i] == 5) {
@@ -110,24 +110,24 @@ btn_2.onclick = function() {
         if(v[i] == 1) {
             document.getElementById("s1").style.color = "red";
             document.getElementById('r1_1').innerHTML = input_1.value;
-            document.getElementById("r1").style.display = "block";
+            document.getElementById("r1").style.display = "table-cell";
             i++;
         } else if(v[i] == 2) {
             document.getElementById("s2").style.color = "red";
             document.getElementById("s1").style.color = "black";
             document.getElementById("r2_2").innerHTML = input_2.value;
-            document.getElementById("r2").style.display = "block";
+            document.getElementById("r2").style.display = "table-cell";
             i++;
         } else if(v[i] == 3) {
             document.getElementById("s3").style.color = "red";
             document.getElementById("s2").style.color = "black";
-            document.getElementById("r3").style.display = "block";
+            document.getElementById("r3").style.display = "table-cell";
             document.getElementById("r3_3").innerHTML = parseFloat(c);
             i++;
         } else if(v[i] == 4) {
             document.getElementById("s4").style.color = "red";
             document.getElementById("s3").style.color = "black";
-            document.getElementById("r5_2").style.display = "block";
+            document.getElementById("r5_2").style.display = "table-cell";
             document.getElementById("r5_5").innerHTML = parseFloat(c);
             i++;
         } else if(v[i] == 5) {
@@ -139,24 +139,24 @@ btn_2.onclick = function() {
         if(v[i] == 1) {
             document.getElementById("m1").style.color = "red";
             document.getElementById('r1_1').innerHTML = input_1.value;
-            document.getElementById("r1").style.display = "block";
+            document.getElementById("r1").style.display = "table-cell";
             i++;
         } else if(v[i] == 2) {
             document.getElementById("m2").style.color = "red";
             document.getElementById("m1").style.color = "black";
             document.getElementById("r2_2").innerHTML = input_2.value;
-            document.getElementById("r2").style.display = "block";
+            document.getElementById("r2").style.display = "table-cell";
             i++;
         } else if(v[i] == 3) {
             document.getElementById("m3").style.color = "red";
             document.getElementById("m2").style.color = "black";
-            document.getElementById("r3").style.display = "block";
+            document.getElementById("r3").style.display = "table-cell";
             document.getElementById("r3_3").innerHTML = parseFloat(c);
             i++;
         } else if(v[i] == 4) {
             document.getElementById("m4").style.color = "red";
             document.getElementById("m3").style.color = "black";
-            document.getElementById("r5_3").style.display = "block";
+            document.getElementById("r5_3").style.display = "table-cell";
             document.getElementById("r5_5").innerHTML = parseFloat(c);
             i++;
         } else if(v[i] == 5) {
@@ -172,24 +172,24 @@ btn_2.onclick = function() {
         if(v[i] == 1) {
             document.getElementById("d1").style.color = "red";
             document.getElementById('r1_1').innerHTML = input_1.value;
-            document.getElementById("r1").style.display = "block";
+            document.getElementById("r1").style.display = "table-cell";
             i++;
         } else if(v[i] == 2) {
             document.getElementById("d2").style.color = "red";
             document.getElementById("d1").style.color = "black";
             document.getElementById("r2_2").innerHTML = input_2.value;
-            document.getElementById("r2").style.display = "block";
+            document.getElementById("r2").style.display = "table-cell";
             i++;
         } else if(v[i] == 3) {
             document.getElementById("d3").style.color = "red";
             document.getElementById("d2").style.color = "black";
-            document.getElementById("r3").style.display = "block";
+            document.getElementById("r3").style.display = "table-cell";
             document.getElementById("r3_3").innerHTML = parseFloat(c);
             i++;
         } else if(v[i] == 4) {
             document.getElementById("d4").style.color = "red";
             document.getElementById("d3").style.color = "black";
-            document.getElementById("r5_4").style.display = "block";
+            document.getElementById("r5_4").style.display = "table-cell";
             document.getElementById("r5_5").innerHTML = parseFloat(c);
             i++;
         } else if(v[i] == 5) {
