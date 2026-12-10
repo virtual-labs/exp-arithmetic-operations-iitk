@@ -12,32 +12,17 @@
 
 <body style="font-family: Ubuntu;">
    <div class="top">
-      <nav class="navbar navbar-default navbar-fixed-top" style=" background-color:#F05054; border:0px; ">
-        <div class="container">
+      <nav class="navbar navbar-default">
+        <div class="container-fluid">
             <div class="navbar-header">
-      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#collapse-1" aria-expanded="false">
-            <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar" style="background-color: white"></span>
-        <span class="icon-bar" style="background-color: white"></span>
-        <span class="icon-bar" style="background-color: white"></span>
-      </button>
-  </div>
-     <ul class="nav navbar-nav navbar-left" >
-     <h1 style="font-size: 44px; color: white; ">Analysis of Arithmetic Operators</h1>
-     </ul>
-     <div class="navbar-collapse collapse">
-            <ul class="nav navbar-nav navbar-right" id="bs" >
-          
-              
-            </ul>
+              <h1>Analysis of Arithmetic Operators</h1>
+            </div>
         </div>
- </div>
-</nav>
+      </nav>
 </div>
-<div class="container-fluid">
-  <div class="straight">
-<div class="block1" style="margin-top: 5em;">
-  <div class="header1">Problem?</div><br>
+<main class="simulation-layout">
+<section class="block1">
+  <div class="header1">Problem?</div>
   <div class="select">
     <select class="form-control" id="option" required="required">
         <option  value="">-- Select option --</option>
@@ -47,18 +32,17 @@
       <option  value="div1">Division</option>
     </select>
   </div>
-<br>
 <div class="tn">
-<input type="text" class="form-control input-sm"  id="input_1" placeholder="Enter the First Number"><br>
-<input type="text"  class="form-control input-sm"  id="input_2" placeholder="Enter the Second Number"><br>
-<button class="btn btn-default" id="btn_1">Start</button><br>
-<button class="btn btn-primary" id="btn_2">Next</button>
-<button class="btn btn-primary" id="btn_3">Reset</button>
+<input type="text" inputmode="decimal" class="form-control input-sm" id="input_1" placeholder="Enter the First Number">
+<input type="text" inputmode="decimal" class="form-control input-sm" id="input_2" placeholder="Enter the Second Number">
+<div class="action-buttons">
+  <button class="btn btn-default" id="btn_1">Start</button>
+  <button class="btn btn-primary" id="btn_2">Next</button>
+  <button class="btn btn-primary" id="btn_3">Reset</button>
 </div>
 </div>
-</div>
-
-<div class="block3">
+ </section>
+<section class="block3">
 <div class="header2">Step Execute</div>
 <div class="pre">
   <div class="step1" id="add" style="display:none;text-align:left;"><br><br><b>
@@ -85,10 +69,10 @@
     <p id="d3">c = a / b</p>
     <p id="d4">print("The Division is :",c)</p></b>
   </div>
-    </div>
 </div>
+</section>
 
-<div class="block4">
+<section class="block4">
 <div class="header3">Result</div>
   <table>
       <tr>
@@ -108,19 +92,14 @@
         <td id="r3_3"></td>
       </tr>
       <tr>
-        <td id="r4">Output :</td>
+        <td id="r4" colspan="2">Output :</td>
       </tr>
       <tr>
-        <td id="r5_1" style="display:none;">The Addition is :</td>
-        <td id="r5_2" style="display:none;">The Subtraction is :</td>
-        <td id="r5_3" style="display:none;">The Multiplication is :</td>
-        <td id="r5_4" style="display:none;">The Division is :</td>
-        <td id="r5_5"></td>
+        <td id="r5_5" colspan="2"></td>
       </tr>
   </table>
-</div>
-</div>
-<br><br>
+</section>
+</main>
 
 
 <script src="Math_sim.js"></script>

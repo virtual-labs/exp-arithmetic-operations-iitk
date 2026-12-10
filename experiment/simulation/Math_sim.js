@@ -10,24 +10,41 @@ var btn_3 = document.getElementById("btn_3");
 // Disabling the Start Button initially
 document.getElementById("btn_2").disabled = true;
 
-// Function to validate if the input is an integer
-function isValidInteger(value) {
-    return Number.isInteger(parseFloat(value)) && parseFloat(value) === Math.floor(parseFloat(value));
+// Function to validate numeric input
+function isValidNumber(value) {
+    return value.trim() !== "" && Number.isFinite(Number(value));
 }
 
-// Function to prevent non-integer input and special characters
-function preventNonIntegerInput(event) {
+function formatResult(value) {
+    return parseFloat(Number(value).toFixed(2)).toString();
+}
+
+// Function to prevent invalid number input
+function preventInvalidNumberInput(event) {
     var key = event.key;
+    var input = event.currentTarget;
+    var selectionStart = input.selectionStart;
+    var selectionEnd = input.selectionEnd;
+    var valueWithoutSelection = input.value.slice(0, selectionStart) + input.value.slice(selectionEnd);
+    var allowedKeys = ["Backspace", "Tab", "Enter", "Delete", "ArrowLeft", "ArrowRight", "Home", "End"];
 
-    // Allow: Backspace (8), Tab (9), Enter (13), Delete (46), Left Arrow (37), Right Arrow (39), and Digits (0-9)
-    if (!/[\d-]/.test(key) && key !== "Backspace" && key !== "Tab" && key !== "Enter" && key !== "Delete" && key !== "ArrowLeft" && key !== "ArrowRight") {
-        event.preventDefault(); // Prevent any invalid character
+    if (event.ctrlKey || event.metaKey || event.altKey || /^\d$/.test(key) || allowedKeys.indexOf(key) !== -1) {
+        return;
     }
+
+    if (key === "." && !valueWithoutSelection.includes(".")) {
+        return;
+    }
+
+    if (key === "-" && selectionStart === 0 && !valueWithoutSelection.includes("-")) {
+        return;
+    }
+
+    event.preventDefault();
 }
 
-// Add the preventNonIntegerInput event listener to both input fields
-input_1.addEventListener('keydown', preventNonIntegerInput);
-input_2.addEventListener('keydown', preventNonIntegerInput);
+input_1.addEventListener('keydown', preventInvalidNumberInput);
+input_2.addEventListener('keydown', preventInvalidNumberInput);
 
 // OnClick event for Submit Button
 btn_1.onclick = function() {
@@ -41,9 +58,9 @@ btn_1.onclick = function() {
     else if (input_1.value.trim() === '' || input_2.value.trim() === '') {
         alert("Please Enter a Valid Input !!!");
     }
-    // Check if the inputs are valid integers
-    else if (!isValidInteger(input_1.value) || !isValidInteger(input_2.value)) {
-        alert("Please enter valid integers! Only whole numbers are allowed.");
+    // Check if the inputs are valid numbers
+    else if (!isValidNumber(input_1.value) || !isValidNumber(input_2.value)) {
+        alert("Please enter valid numbers.");
     }
     else {
         // If valid inputs, show relevant section and disable Start button
@@ -73,33 +90,32 @@ var i = 0;
 btn_2.onclick = function() {
     var v = [1, 2, 3, 4, 5];
     var option = document.getElementById("option").value;
-    var value_1 = parseInt(input_1.value); // Get integer value
-    var value_2 = parseInt(input_2.value); // Get integer value
+    var value_1 = Number(input_1.value);
+    var value_2 = Number(input_2.value);
 
     if (option == "add1") {
         var c = value_1 + value_2;
         if (v[i] == 1) {
             document.getElementById("1").style.color = "red";
             document.getElementById('r1_1').innerHTML = input_1.value;
-            document.getElementById("r1").style.display = "block";
+            document.getElementById("r1").style.display = "table-cell";
             i++;
         } else if (v[i] == 2) {
             document.getElementById("2").style.color = "red";
             document.getElementById("1").style.color = "black";
             document.getElementById("r2_2").innerHTML = input_2.value;
-            document.getElementById("r2").style.display = "block";
+            document.getElementById("r2").style.display = "table-cell";
             i++;
         } else if (v[i] == 3) {
             document.getElementById("3").style.color = "red";
             document.getElementById("2").style.color = "black";
-            document.getElementById("r3").style.display = "block";
-            document.getElementById("r3_3").innerHTML = parseFloat(c);
+            document.getElementById("r3").style.display = "table-cell";
+            document.getElementById("r3_3").textContent = formatResult(c);
             i++;
         } else if (v[i] == 4) {
             document.getElementById("4").style.color = "red";
             document.getElementById("3").style.color = "black";
-            document.getElementById("r5_1").style.display = "block";
-            document.getElementById("r5_5").innerHTML = parseFloat(c);
+            document.getElementById("r5_5").textContent = "The Addition is : " + formatResult(c);
             i++;
         } else if (v[i] == 5) {
             alert('Program Completed');
@@ -110,25 +126,24 @@ btn_2.onclick = function() {
         if(v[i] == 1) {
             document.getElementById("s1").style.color = "red";
             document.getElementById('r1_1').innerHTML = input_1.value;
-            document.getElementById("r1").style.display = "block";
+            document.getElementById("r1").style.display = "table-cell";
             i++;
         } else if(v[i] == 2) {
             document.getElementById("s2").style.color = "red";
             document.getElementById("s1").style.color = "black";
             document.getElementById("r2_2").innerHTML = input_2.value;
-            document.getElementById("r2").style.display = "block";
+            document.getElementById("r2").style.display = "table-cell";
             i++;
         } else if(v[i] == 3) {
             document.getElementById("s3").style.color = "red";
             document.getElementById("s2").style.color = "black";
-            document.getElementById("r3").style.display = "block";
-            document.getElementById("r3_3").innerHTML = parseFloat(c);
+            document.getElementById("r3").style.display = "table-cell";
+            document.getElementById("r3_3").textContent = formatResult(c);
             i++;
         } else if(v[i] == 4) {
             document.getElementById("s4").style.color = "red";
             document.getElementById("s3").style.color = "black";
-            document.getElementById("r5_2").style.display = "block";
-            document.getElementById("r5_5").innerHTML = parseFloat(c);
+            document.getElementById("r5_5").textContent = "The Subtraction is : " + formatResult(c);
             i++;
         } else if(v[i] == 5) {
             alert('Program Completed');
@@ -139,25 +154,24 @@ btn_2.onclick = function() {
         if(v[i] == 1) {
             document.getElementById("m1").style.color = "red";
             document.getElementById('r1_1').innerHTML = input_1.value;
-            document.getElementById("r1").style.display = "block";
+            document.getElementById("r1").style.display = "table-cell";
             i++;
         } else if(v[i] == 2) {
             document.getElementById("m2").style.color = "red";
             document.getElementById("m1").style.color = "black";
             document.getElementById("r2_2").innerHTML = input_2.value;
-            document.getElementById("r2").style.display = "block";
+            document.getElementById("r2").style.display = "table-cell";
             i++;
         } else if(v[i] == 3) {
             document.getElementById("m3").style.color = "red";
             document.getElementById("m2").style.color = "black";
-            document.getElementById("r3").style.display = "block";
-            document.getElementById("r3_3").innerHTML = parseFloat(c);
+            document.getElementById("r3").style.display = "table-cell";
+            document.getElementById("r3_3").textContent = formatResult(c);
             i++;
         } else if(v[i] == 4) {
             document.getElementById("m4").style.color = "red";
             document.getElementById("m3").style.color = "black";
-            document.getElementById("r5_3").style.display = "block";
-            document.getElementById("r5_5").innerHTML = parseFloat(c);
+            document.getElementById("r5_5").textContent = "The Multiplication is : " + formatResult(c);
             i++;
         } else if(v[i] == 5) {
             alert('Program Completed');
@@ -172,25 +186,24 @@ btn_2.onclick = function() {
         if(v[i] == 1) {
             document.getElementById("d1").style.color = "red";
             document.getElementById('r1_1').innerHTML = input_1.value;
-            document.getElementById("r1").style.display = "block";
+            document.getElementById("r1").style.display = "table-cell";
             i++;
         } else if(v[i] == 2) {
             document.getElementById("d2").style.color = "red";
             document.getElementById("d1").style.color = "black";
             document.getElementById("r2_2").innerHTML = input_2.value;
-            document.getElementById("r2").style.display = "block";
+            document.getElementById("r2").style.display = "table-cell";
             i++;
         } else if(v[i] == 3) {
             document.getElementById("d3").style.color = "red";
             document.getElementById("d2").style.color = "black";
-            document.getElementById("r3").style.display = "block";
-            document.getElementById("r3_3").innerHTML = parseFloat(c);
+            document.getElementById("r3").style.display = "table-cell";
+            document.getElementById("r3_3").textContent = formatResult(c);
             i++;
         } else if(v[i] == 4) {
             document.getElementById("d4").style.color = "red";
             document.getElementById("d3").style.color = "black";
-            document.getElementById("r5_4").style.display = "block";
-            document.getElementById("r5_5").innerHTML = parseFloat(c);
+            document.getElementById("r5_5").textContent = "The Division is : " + formatResult(c);
             i++;
         } else if(v[i] == 5) {
             alert('Program Completed');
