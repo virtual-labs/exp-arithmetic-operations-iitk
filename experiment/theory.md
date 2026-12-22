@@ -48,11 +48,11 @@ Output:<br>
 x % y = 2<br><br>
 <b>Exponent Operation ( ** )</b><br>
 It is used to perform exponential calculations. The right placed number acts as the power.<br>
-Syntax : number1* *number2<br><br>
+Syntax : number1**number2<br><br>
 Program:<br>
 <img src="images/img6.PNG"><br>
 Output:<br>
-X * * y = 8<br><br>
+X ** y = 8<br><br>
 <b>Floor Division Operator ( // )</b><br>
 It is used to perform floor division. This gives the result in int format.<br>
 Syntax : number1 // number2<br><br>
